@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Infinite Tsukuyomi – Valentine</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Playfair+Display&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+    background:black;
+    color:#ff2e2e;
+    font-family:'Playfair Display',serif;
+    overflow:hidden;
+}
+
+/* ===== BASE ===== */
+.screen{
+    display:none;
+    height:100vh;
+    width:100vw;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    text-align:center;
+    position:relative;
+}
+.active{display:flex}
+
+.overlay{
+    background:rgba(0,0,0,.55);
+    padding:34px;
+    border-radius:20px;
+    max-width:900px;
+    box-shadow:0 0 80px rgba(255,0,0,.4);
+    animation:fadeUp 1.6s ease forwards;
+    z-index:2;
+}
+
+h1{
+    font-family:'Cinzel',serif;
+    font-size:2.4rem;
+    margin-bottom:24px;
+    text-shadow:0 0 35px crimson;
+}
+p{
+    font-size:1.3rem;
+    line-height:1.7;
+    margin-bottom:25px;
+    text-shadow:0 0 22px red;
+}
+
+.buttons{display:flex;gap:22px}
+button{
+    font-family:'Cinzel',serif;
+    padding:14px 46px;
+    font-size:1.1rem;
+    border:none;
+    border-radius:14px;
+    background:linear-gradient(145deg,#600,#900);
+    color:white;
+    cursor:pointer;
+    box-shadow:0 0 35px red;
+    animation:floatBtn 3s ease-in-out infinite;
+}
+button.disabled{opacity:.3;pointer-events:none}
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeUp{
+    from{opacity:0;transform:translateY(30px)}
+    to{opacity:1;transform:translateY(0)}
+}
+@keyframes floatBtn{
+    0%,100%{transform:translateY(0)}
+    50%{transform:translateY(-6px)}
+}
+@keyframes shake{
+    0%{transform:translate(0)}
+    25%{transform:translate(-12px,6px)}
+    50%{transform:translate(12px,-6px)}
+    75%{transform:translate(-8px,-4px)}
+    100%{transform:translate(0)}
+}
+.shake{animation:shake .4s}
+
+/* ===== SCREEN 1 ===== */
+#screen1{
+    background:radial-gradient(circle,#200000,#000);
+}
+#screen1::before{
+    content:"";
+    position:absolute;
+    inset:-50%;
+    background:radial-gradient(circle,rgba(255,0,0,.15),transparent 70%);
+    animation:slowSpin 35s linear infinite;
+}
+@keyframes slowSpin{to{transform:rotate(360deg)}}
+
+/* ===== SCREEN 2 ===== */
+#screen2{
+    background:
+      repeating-linear-gradient(45deg,rgba(255,0,0,.12) 0 10px,transparent 10px 20px),
+      radial-gradient(circle at top,#500000,#000);
+    animation:shadowMove 7s linear infinite;
+}
+@keyframes shadowMove{
+    to{background-position:240px 240px}
+}
+
+/* ===== SCREEN 3 : MANGEKYO ===== */
+#screen3{
+    background:radial-gradient(circle,#100000,#000);
+    animation:hypnosis 12s linear infinite;
+}
+@keyframes hypnosis{
+    to{background-size:220% 220%}
+}
+
+.mangekyo{
+    width:260px;height:260px;border-radius:50%;
+    background:radial-gradient(circle,black 18%,darkred 22%,red 55%,black 60%);
+    position:relative;
+    box-shadow:0 0 90px crimson;
+    animation:outerSpin 14s linear infinite;
+    margin-bottom:32px;
+}
+.blade{
+    position:absolute;
+    width:50%;height:50%;
+    background:black;
+    border-radius:100% 0 100% 0;
+    top:50%;left:50%;
+    transform-origin:0 0;
+}
+.blade:nth-child(1){transform:rotate(0deg)}
+.blade:nth-child(2){transform:rotate(120deg)}
+.blade:nth-child(3){transform:rotate(240deg)}
+
+.inner-eye{
+    position:absolute;
+    inset:36%;
+    border-radius:50%;
+    background:radial-gradient(circle,red 0%,black 70%);
+    animation:innerSpin 2.5s linear infinite,pulseEye 3.2s ease-in-out infinite;
+}
+
+@keyframes outerSpin{to{transform:rotate(360deg)}}
+@keyframes innerSpin{to{transform:rotate(-360deg)}}
+@keyframes pulseEye{
+    0%,100%{box-shadow:0 0 15px red}
+    50%{box-shadow:0 0 55px red}
+}
+
+/* ===== SCREEN 4 ===== */
+#screen4{
+    background:radial-gradient(circle,#300000,#000);
+    animation:genjutsuZoom 4.2s ease-in-out infinite;
+}
+@keyframes genjutsuZoom{
+    0%,100%{background-size:100%}
+    50%{background-size:170%}
+}
+
+/* ===== SCREEN 5 : FINAL ===== */
+#screen5{
+    background:
+      linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.55)),
+      url("final.jpeg") center/cover no-repeat;
+    overflow:hidden;
+    animation:finalZoom 16s ease-in-out infinite, heartbeat 2.4s ease-in-out infinite;
+}
+
+@keyframes finalZoom{
+    0%,100%{background-size:100%}
+    50%{background-size:112%}
+}
+@keyframes heartbeat{
+    0%,100%{filter:brightness(1)}
+    50%{filter:brightness(1.08)}
+}
+
+/* ===== SPARKLES ===== */
+.sparkle{
+    position:absolute;
+    width:4px;
+    height:4px;
+    background:white;
+    border-radius:50%;
+    opacity:.7;
+    animation:sparkle 4s linear forwards;
+}
+@keyframes sparkle{
+    from{transform:translateY(0);opacity:0}
+    30%{opacity:1}
+    to{transform:translateY(-80px);opacity:0}
+}
+
+/* ===== HEART → SHARINGAN ===== */
+.heart{
+    position:absolute;
+    bottom:-40px;
+    font-size:22px;
+    animation:rise 7s linear forwards;
+}
+@keyframes rise{
+    from{transform:translateY(0) scale(1)}
+    to{transform:translateY(-110vh) scale(.35)}
+}
+
+/* MOBILE */
+@media(max-width:600px){
+    h1{font-size:1.9rem}
+    p{font-size:1.1rem}
+}
+</style>
+</head>
+
+<body>
+
+<div class="screen active" id="screen1">
+    <div class="overlay">
+        <h1>Varshan, I have been waiting for you for a long time.</h1>
+        <button onclick="go(2)">Next</button>
+    </div>
+</div>
+
+<div class="screen" id="screen2">
+    <div class="overlay">
+        <p>You are my only source to awaken my Sharingan. Try clicking “No”… if you dare.</p>
+        <div class="buttons">
+            <button class="disabled">Yes</button>
+            <button onclick="noClick(3)">No</button>
+        </div>
+    </div>
+</div>
+
+<div class="screen" id="screen3">
+    <div class="mangekyo">
+        <div class="blade"></div>
+        <div class="blade"></div>
+        <div class="blade"></div>
+        <div class="inner-eye"></div>
+    </div>
+    <div class="overlay">
+        <p>
+            I have finally awakened my Sharingan.
+            If you wish for the worse, click “No” one more time.
+        </p>
+        <div class="buttons">
+            <button class="disabled">Yes</button>
+            <button onclick="noClick(4)">No</button>
+        </div>
+    </div>
+</div>
+
+<div class="screen" id="screen4">
+    <div class="overlay">
+        <p>Hahaha! Now you are under my Genjutsu. Click “Yes.”</p>
+        <div class="buttons">
+            <button onclick="genjutsu()">Yes</button>
+            <button class="disabled">No</button>
+        </div>
+    </div>
+</div>
+
+<div class="screen" id="screen5">
+    <div class="overlay">
+        <h1>This is my world</h1>
+        <p>
+            Here, you have been my Valentine for the past five years —
+            and you will be my Valentine forever.
+            <br><br>
+            I love you so much, <strong>kuttus thango</strong> ❤️
+        </p>
+    </div>
+</div>
+
+<script>
+function go(n){
+    document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+    document.getElementById('screen'+n).classList.add('active');
+}
+
+function noClick(n){
+    document.body.classList.add('shake');
+    setTimeout(()=>document.body.classList.remove('shake'),400);
+    go(n);
+}
+
+function genjutsu(){
+    whisper();
+    go(5);
+    setInterval(spawnHeart,650);
+    setInterval(spawnSparkle,300);
+}
+
+function whisper(){
+    const ctx=new (window.AudioContext||window.webkitAudioContext)();
+    const osc=ctx.createOscillator();
+    const gain=ctx.createGain();
+    osc.frequency.value=90;
+    gain.gain.value=0.02;
+    osc.connect(gain).connect(ctx.destination);
+    osc.start();
+    setTimeout(()=>osc.stop(),1800);
+}
+
+function spawnHeart(){
+    const h=document.createElement("div");
+    h.className="heart";
+    h.textContent="👁️";
+    h.style.left=Math.random()*100+"vw";
+    document.body.appendChild(h);
+    setTimeout(()=>h.textContent="❤️",3200);
+    setTimeout(()=>h.remove(),7000);
+}
+
+function spawnSparkle(){
+    const s=document.createElement("div");
+    s.className="sparkle";
+    s.style.left=Math.random()*100+"vw";
+    s.style.bottom=(Math.random()*50)+"vh";
+    document.body.appendChild(s);
+    setTimeout(()=>s.remove(),4000);
+}
+</script>
+
+</body>
+</html>
